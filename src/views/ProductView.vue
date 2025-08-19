@@ -43,7 +43,7 @@
 <script lang="ts">
   import ComponentCard from '@/components/ComponentCard.vue';
   import { IProductCard } from '../interfaces/IProductCard';
-  import { computed, defineComponent, ref, watch } from 'vue';
+  import { computed, defineComponent } from 'vue';
   import { useCartStore } from '@/stores/cartStore';
   import { useRoute } from 'vue-router';
 
@@ -56,11 +56,11 @@
     setup(){
       const cartStore = useCartStore();
       const route = useRoute();
-      let path = route.path.replace("/","");
-      const id = route.query.id;
-      console.log(id);
-      const prodName = path.charAt(0).toUpperCase() + path.slice(1).toLowerCase();
-      const component = cartStore.allProducts.find(prod => prod.name === prodName);
+      const productId = computed(() => Number(route.query.id));
+      const component = computed(() =>
+        cartStore.allProducts.find(p => p.id === productId.value)
+      );
+  
       return {cartStore, component};
     }
   });
